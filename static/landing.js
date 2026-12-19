@@ -199,7 +199,7 @@
     const msg = phone ? "전화로 <strong>주소</strong>랑 <strong>증상</strong>만 말씀해주세요!" : "<strong>주소</strong>랑 <strong>증상</strong>만 남겨주세요!";
     const cta = phone ? "누르면 바로 전화 연결돼요" : "누르면 바로 접수 화면으로 가요";
     const ic = phone ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>' : "";
-    el.innerHTML = `<a class="mp-body" href="${phone ? tel.getAttribute("href") : "#form"}" aria-label="${phone ? "전화 상담 연결" : "온라인 접수로 이동"}"><span class="mp-av" aria-hidden="true" style="background-image:url(/static/model_face.jpg)"><i></i></span><span class="mp-txt"><span class="mp-top"><b>${brand} 상담원</b><small>방금</small></span><span class="mp-msgs"><span class="mp-msg">${msg}</span></span><span class="mp-cta">${ic}${cta}</span></span></a><button type="button" class="mp-x" aria-label="닫기">×</button>`;
+    el.innerHTML = `<a class="mp-body" href="${phone ? tel.getAttribute("href") : "#form"}" aria-label="${phone ? "전화 상담 연결" : "온라인 접수로 이동"}"><span class="mp-av" aria-hidden="true" style="background-image:url(/static/model_face.jpg?v=3)"><i></i></span><span class="mp-txt"><span class="mp-top"><b>${brand} 상담원</b><small>방금</small></span><span class="mp-msgs"><span class="mp-msg">${msg}</span></span><span class="mp-cta">${ic}${cta}</span></span></a><button type="button" class="mp-x" aria-label="닫기">×</button>`;
     document.body.appendChild(el);
     const body = el.querySelector(".mp-body");
     const done = () => { try { sessionStorage.setItem("pm_msgpop", "1"); } catch (e) {} };
