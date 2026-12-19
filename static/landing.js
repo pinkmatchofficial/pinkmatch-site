@@ -213,7 +213,7 @@
     });
     el.querySelector(".mp-x").addEventListener("click", () => { done(); el.classList.remove("show"); setTimeout(() => { el.hidden = true; }, 300); });
     // 이어서 보내는 메시지 (2026-12-19): 1.4초 간격으로 한 줄씩 추가
-    const more = ['<span class="nw">딱 작업한 만큼만</span> <span class="nw">받겠습니다.</span>', '<span class="nw">제발 이상한 업체에</span> <span class="nw">당하지 마세요.</span>'];
+    const more = ['<span class="nw">딱 <strong>작업한 만큼만</strong></span> <span class="nw">받겠습니다.</span>', '<span class="nw">제발 이상한 업체에서</span> <span class="nw"><strong>터무니 없는 가격</strong>에</span> <span class="nw">작업하지 마세요.</span>'];
     const box = el.querySelector(".mp-msgs");
     setTimeout(() => {
       el.hidden = false; requestAnimationFrame(() => el.classList.add("show")); foldT = setTimeout(fold, 10000);
