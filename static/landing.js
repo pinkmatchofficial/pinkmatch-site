@@ -199,7 +199,7 @@
     const msg = phone ? "전화로 <strong>주소</strong>랑 <strong>증상</strong>만 말씀해주세요!" : "<strong>주소</strong>랑 <strong>증상</strong>만 남겨주세요!";
     const cta = phone ? "누르면 바로 전화 연결돼요" : "누르면 바로 접수 화면으로 가요";
     const ic = phone ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>' : "";
-    el.innerHTML = `<a class="mp-body" href="${phone ? tel.getAttribute("href") : "#form"}" aria-label="${phone ? "전화 상담 연결" : "온라인 접수로 이동"}"><span class="mp-av" aria-hidden="true" style="background-image:url(/static/model_face.jpg)"><i></i></span><span class="mp-txt"><span class="mp-top"><b>${brand} 상담원</b><small>방금</small></span><span class="mp-msg">${msg}</span><span class="mp-cta">${ic}${cta}</span></span></a><button type="button" class="mp-x" aria-label="닫기">×</button>`;
+    el.innerHTML = `<a class="mp-body" href="${phone ? tel.getAttribute("href") : "#form"}" aria-label="${phone ? "전화 상담 연결" : "온라인 접수로 이동"}"><span class="mp-av" aria-hidden="true" style="background-image:url(/static/model_face.jpg)"><i></i></span><span class="mp-txt"><span class="mp-top"><b>${brand} 상담원</b><small>방금</small></span><span class="mp-msgs"><span class="mp-msg">${msg}</span></span><span class="mp-cta">${ic}${cta}</span></span></a><button type="button" class="mp-x" aria-label="닫기">×</button>`;
     document.body.appendChild(el);
     const body = el.querySelector(".mp-body");
     const done = () => { try { sessionStorage.setItem("pm_msgpop", "1"); } catch (e) {} };
@@ -212,7 +212,13 @@
       if (!phone) { e.preventDefault(); const t = $("formBox") || $("formCard"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); el.classList.remove("show"); }
     });
     el.querySelector(".mp-x").addEventListener("click", () => { done(); el.classList.remove("show"); setTimeout(() => { el.hidden = true; }, 300); });
-    setTimeout(() => { el.hidden = false; requestAnimationFrame(() => el.classList.add("show")); foldT = setTimeout(fold, 10000); }, 1500);
+    // 이어서 보내는 메시지 (2026-12-19): 1.4초 간격으로 한 줄씩 추가
+    const more = ['<span class="nw">딱 작업한 만큼만</span> <span class="nw">받겠습니다.</span>', '<span class="nw">제발 이상한 업체에</span> <span class="nw">당하지 마세요.</span>'];
+    const box = el.querySelector(".mp-msgs");
+    setTimeout(() => {
+      el.hidden = false; requestAnimationFrame(() => el.classList.add("show")); foldT = setTimeout(fold, 10000);
+      more.forEach((t, i) => setTimeout(() => { const m = document.createElement("span"); m.className = "mp-msg add"; m.innerHTML = t; box.appendChild(m); }, 1400 * (i + 1)));
+    }, 1500);
   })();
   // 전화 버튼 클릭 기록 (통화 기록과 시간으로 맞춰 키워드 추정)
   document.querySelectorAll('a[href^="tel:"]').forEach((a) => a.addEventListener("click", () => {
